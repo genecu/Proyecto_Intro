@@ -43,10 +43,6 @@ def cargar_gif_animado(ruta, size=(80, 80)):
 
     return frames
 
-# ---------------- ABOUT ----------------
-def about():
-    messagebox.showinfo("About", "Proyecto Disney RPG\nTkinter - Juego de pelea por turnos")
-
 # ---------------- SELECCIÓN PERSONAJES ----------------
 def seleccionar_personaje(nombre, lugar, seleccionados, avatar):
     ventana = tk.Toplevel()
@@ -157,7 +153,7 @@ avatar = tk.StringVar()
 
 PERSONAJES = cargar_personajes()
 
-# UI INICIAL
+# INICIO
 frame = tk.Frame(ventana)
 frame.pack()
 
