@@ -83,4 +83,54 @@ entrada.place(x=450, y=320)
 #boton para continuar
 boton = tk.Button(ventana, text="Continuar", command=continuar)
 boton.place(x=480, y=360)
+
+#______________________________________________________SEGUNDA PARTE, MAPA DEL JUEGO___________________________   
+
+#funcion para abrir el mapa del juego
+def abrir_mapa(nombre):
+    ventana_mapa = tk.Toplevel()
+    ventana_mapa.title("Mapa del juego")
+    ventana_mapa.geometry("800x500")
+
+    canvas_mapa = tk.Canvas(ventana_mapa, width=800, height=500)
+    canvas_mapa.pack()
+
+    imagen = Image.open(r"C:\Users\gecub\OneDrive\Desktop\intro\mapa_juego.jpg")
+    imagen = imagen.resize((800, 500))
+    fondo = ImageTk.PhotoImage(imagen)
+
+    canvas_mapa.create_image(0, 0, anchor="nw", image=fondo)
+    canvas_mapa.image = fondo
+
+    canvas_mapa.create_text(
+        400, 30,
+        text=f"Jugador: {nombre}",
+        fill="white",
+        font=("Press Start 2P", 14, "bold") 
+    )
+#funcion para mostrar mensaje al entrar a un lugar 
+
+    def ir_a_lugar(nombre_lugar):
+        messagebox.showinfo("Ubicación", f"Entraste a: {nombre_lugar}")
+    ventana_mapa.destroy()  
+
+#__________________________LUGARES EN EL MAPA
+#lugar 1: Castillo
+    canvas_mapa.create_oval(100, 120, 130, 150, fill="red", tags="lugar1")
+    canvas_mapa.tag_bind("lugar1", "<Button-1>", lambda e: ir_a_lugar("Castillo"))
+#lugar 2: Rio
+    canvas_mapa.create_oval(300, 200, 330, 230, fill="blue", tags="lugar2")
+    canvas_mapa.tag_bind("lugar2", "<Button-1>", lambda e: ir_a_lugar("Rio"))
+#lugar 3: montaña
+    canvas_mapa.create_oval(500, 100, 530, 130, fill="green", tags="lugar3")
+    canvas_mapa.tag_bind("lugar3", "<Button-1>", lambda e: ir_a_lugar("montaña"))
+#lugar 4: Montaña
+    canvas_mapa.create_oval(200, 350, 230, 380, fill="yellow", tags="lugar4")
+    canvas_mapa.tag_bind("lugar4", "<Button-1>", lambda e: ir_a_lugar("Montaña"))
+#lugar 5: Ciudad
+    canvas_mapa.create_oval(650, 300, 680, 330, fill="purple", tags="lugar5")
+    canvas_mapa.tag_bind("lugar5", "<Button-1>", lambda e: ir_a_lugar("Ciudad"))
+
+
+
 ventana.mainloop()
